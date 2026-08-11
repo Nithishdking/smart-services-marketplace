@@ -33,5 +33,16 @@ appsettings.Development.json
 # Publish
 publish/
 
+# React
+smart-service-ui/node_modules/
+smart-service-ui/build/
+smart-service-ui/dist/
+
+# React environment files
+smart-service-ui/.env
+smart-service-ui/.env.local
+smart-service-ui/.env.development.local
+smart-service-ui/.env.production.local
+
 # User uploaded files
 SmartServices.API/wwwroot/uploads/
