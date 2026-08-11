@@ -1,0 +1,37 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET build files
+bin/
+obj/
+Debug/
+Release/
+
+# NuGet
+packages/
+
+# Logs
+*.log
+
+# Visual Studio Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+appsettings.Development.json
+
+# Publish
+publish/
+
+# User uploaded files
+SmartServices.API/wwwroot/uploads/
