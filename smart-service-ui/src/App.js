@@ -29,6 +29,7 @@ import RevenueReport from "./pages/Reports/RevenueReport";
 import ProviderEarningsReport from "./pages/Reports/ProviderEarningsReport";
 import UserReport from "./pages/Reports/UserReport";
 import ServiceReport from "./pages/Reports/ServiceReport";
+import Chatbot from "./components/Chatbot";
 
 function App() {
   return (
@@ -63,6 +64,7 @@ function App() {
       <Route path="/user-report" element={<Layout><UserReport /></Layout>} />
       <Route path="/service-report" element={<Layout><ServiceReport /></Layout>} />
     </Routes>
+    <Chatbot />
     </BrowserRouter>
   )
 }

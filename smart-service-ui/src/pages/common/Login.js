@@ -22,6 +22,7 @@ const response = await axios.post(
   // 🔥 Store token
   localStorage.setItem("token", token);
 
+  window.dispatchEvent(new Event("authChanged"));
   // 🔥 Decode JWT to get role
   const payload = JSON.parse(atob(token.split(".")[1]));
 

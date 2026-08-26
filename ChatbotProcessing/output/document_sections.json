@@ -1,0 +1,260 @@
+[
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "Introduction",
+    "content": "SMART SERVICES GUEST CHATBOT KNOWLEDGE DOCUMENT\nKnowledge source for the Smart Services chatbot – Guest access"
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "1. About Smart Services",
+    "content": "Smart Services is a service marketplace platform where Users can discover services, view service information, choose service providers, make bookings, manage bookings, and provide ratings and reviews. Service Providers can offer services through the platform, manage their services, handle booking requests, view booking history, and monitor their earnings."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "2. Guest Access",
+    "content": "A Guest is a visitor who uses the Smart Services chatbot without registering or logging in to the application. The Guest chatbot should provide general information about the Smart Services platform and explain publicly available User and Provider workflows at a general level.\nThe chatbot should not expose private account information, booking information, Provider-specific information, administrator information, or internal system information."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "3. Registration",
+    "content": "A visitor can register for a Smart Services account to access account-based features.\nDuring registration, the visitor can choose the account type: User or Provider.\nAfter selecting the account type, the visitor completes the registration process according to the application's registration workflow. The registered account can then be used to log in to Smart Services.\nThe selected account type determines whether the person uses the application as a User or as a Service Provider."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "4. Login",
+    "content": "Registered Users and Service Providers can log in using their registered account credentials.\nAfter successful login, account-specific features become available according to the selected account type and the application's workflow."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "5. Finding Services",
+    "content": "Users can discover available services through the Services section.\nServices can be searched using the service search field. Category filtering can be used to find services in a particular category. Price filtering can be used to narrow services based on price. Sorting options can be used to arrange displayed services.\nA Guest can learn about these service-discovery features from the chatbot, but current service availability, current prices, and other live application information should not be invented by the chatbot."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "6. AI Service Assistant",
+    "content": "The Smart Services application provides an AI Service Assistant on the Services page.\nA User can describe a service requirement or problem in their own words. The assistant can identify the relevant type of service and display recommended services based on available services.\nExample: If a User describes that an air conditioner is not cooling properly, the assistant can recommend relevant AC services."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "7. Viewing Service Details",
+    "content": "Users can select View Details for a service to review the service name, description, price, Provider information, ratings, and reviews where displayed.\nThe chatbot can explain how service details are viewed, but it should not invent current service prices, Provider information, ratings, reviews, or availability."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "8. Booking a Service",
+    "content": "To book a service, a registered User can open the required service, select the booking option, provide the required appointment information, enter the service address, add notes or additional information when required, review the booking details, and confirm the booking.\nA Guest chatbot should explain this workflow but should not claim that a booking has been created or provide booking-specific information because the Guest is not logged in."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "9. My Bookings",
+    "content": "My Bookings is an account-based feature. Logged-in Users can use it to view their bookings, appointment information, booking status, and available booking details.\nA Guest should be informed that booking information requires the appropriate logged-in User account access."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "10. Cancelling a Booking",
+    "content": "When cancellation is available, a logged-in User can open My Bookings, select the booking, choose the cancellation option, provide the reason for cancellation, confirm the cancellation, and check the updated booking status.\nA cancellation charge may apply depending on the cancellation rules applicable to the booking.\nThe chatbot must not invent a cancellation charge or claim a specific cancellation policy unless that information is available in the application."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "11. Reviews and Ratings",
+    "content": "Users can provide a rating for a service and write a review about their service experience. Users can also view available ratings and reviews for services.\nReviews and ratings help other Users understand the service experience."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "12. Payments",
+    "content": "Users can access the payment-related section of the application. Payment information associated with applicable bookings can be viewed through the available payment functionality.\nThe amount and payment status shown in the application should be used as the current booking and payment information.\nThe Guest chatbot should not provide or invent payment amounts, payment status, payment rules, or transaction information."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "13. Provider Information",
+    "content": "Service Providers can offer services through Smart Services, manage their services, handle booking requests, view booking history, view customer reviews, and monitor their earnings.\nThe Guest chatbot may explain these features at a general level, but it should not expose private Provider information, Provider earnings, booking requests, or internal account data."
+  },
+  {
+    "document_type": "Guest",
+    "file_name": "Guest.docx",
+    "section": "16. Chatbot Usage Rules",
+    "content": "The Guest chatbot should use this document to explain publicly available Smart Services features and workflows.\nThe chatbot should provide simple instructions based on the documented workflows.\nThe chatbot should not expose administrator or internal system information.\nThe chatbot should not expose private User or Provider information.\nThe chatbot should not invent prices, cancellation charges, payment rules, service availability, booking status, Provider earnings, or other business information.\nFor information that depends on current application data, the chatbot should clearly state that it cannot confirm the information unless live application data is available to the chatbot.\nIf information is not available in this document or available application data, the chatbot should clearly say that it cannot confirm the information rather than guessing."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "Introduction",
+    "content": "SMART SERVICES USER CHATBOT KNOWLEDGE DOCUMENT\nKnowledge source for the Smart Services chatbot – Registered User access"
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "1. About Smart Services",
+    "content": "Smart Services is a service marketplace platform where Users can discover services, view service information, choose service providers, make bookings, manage bookings, and provide ratings and reviews."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "2. User Account",
+    "content": "A User account is created by selecting the User account type during registration and completing the registration workflow.\nUsers can log in using their registered account credentials.\nUsers can open the Profile section to view and update profile information, upload or update a profile picture, change the account password, and log out of the application."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "3. Finding Services",
+    "content": "Open the Services section to view available services.\nSearch for a service using the service search field.\nUse the category filter to find services in a particular category.\nUse the price filter to narrow services based on price.\nUse sorting options to arrange the displayed services.\nOpen a service to view its details before booking."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "4. AI Service Assistant",
+    "content": "If you are not sure which service you need, you can use the AI Service Assistant available on the Services page.\nDescribe your problem or requirement in your own words. The assistant identifies the relevant type of service and displays recommended services based on the available services.\nReview the recommended services and their information, then open the service details of the service you want to book.\nExample: If you describe that your air conditioner is not cooling properly, the assistant can recommend relevant AC services."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "5. Viewing Service Details",
+    "content": "Select View Details for a service.\nReview the service name, description, price, and available Provider information.\nReview available ratings and reviews where displayed.\nProceed to booking when you decide to use the service."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "6. Booking a Service",
+    "content": "To book a service: Open the required service. Select the option to book the service. Provide the required appointment information. Enter the service address. Add notes or additional information when required. Review the booking details. Confirm the booking."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "7. My Bookings",
+    "content": "Open My Bookings to view your bookings.\nView the selected service and booking information.\nView appointment information.\nCheck the current status of a booking.\nOpen a booking to view its available details.\nCancel a booking when cancellation is available."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "8. Cancelling a Booking",
+    "content": "When cancellation is available: Open My Bookings. Select the booking you want to cancel. Choose the cancellation option. Provide the reason for cancellation. Confirm the cancellation. Check the updated booking status.\nA cancellation charge may apply depending on the cancellation rules applicable to the booking."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "9. Reviews and Ratings",
+    "content": "Users can provide a rating for a service.\nUsers can write a review about their service experience.\nUsers can view available ratings and reviews for services.\nReviews and ratings help other Users understand the service experience."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "10. Payments",
+    "content": "Users can access the payment-related section of the application.\nPayment information associated with applicable bookings can be viewed through the available payment functionality.\nThe amount and payment status shown in the application should be used as the current booking and payment information."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "11. User Chatbot Usage",
+    "content": "The User chatbot should use this document to explain User features and workflows.\nThe chatbot should provide simple instructions based on the documented workflows.\nThe chatbot should not expose Provider-only information, administrator information, or internal system information.\nThe chatbot should not invent prices, cancellation charges, payment rules, availability, booking status, or other business rules.\nFor information that depends on current application data, such as a current booking status or current service price, the chatbot should use live application data when that capability is implemented.\nIf information is not available in this document or available application data, the chatbot should clearly say that it cannot confirm the information rather than guessing."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "12. User Chat History",
+    "content": "When a logged-in User uses the chatbot, the application can associate the conversation with the User account using the authenticated User identity.\nThe chatbot stores the User's questions and the chatbot's answers as part of the chat session according to the application's chatbot data model.\nConversation records may contain the User identifier, questions, answers, and timestamps."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "13. Current Application Data",
+    "content": "The chatbot should distinguish between documented workflows and live application data.\nExamples of live information include the current service price, current booking status, current booking information, available ratings or reviews, and other information that can change in the application.\nThe chatbot should not guess live values. When live application data is available to the chatbot, it should use that data as the current information."
+  },
+  {
+    "document_type": "User",
+    "file_name": "User.docx",
+    "section": "14. Future Updates",
+    "content": "This User knowledge document should be updated whenever a User feature, workflow, policy, or business rule changes. Updated content should be processed into the chatbot knowledge base so that User chatbot responses remain consistent with the Smart Services application."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "Introduction",
+    "content": "SMART SERVICES PROVIDER CHATBOT KNOWLEDGE DOCUMENT\nKnowledge source for the Smart Services chatbot – Registered Provider access"
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "1. About Smart Services",
+    "content": "Smart Services is a service marketplace platform where Service Providers can offer services through the platform, manage their services, handle booking requests, view booking history, view customer reviews, and monitor their earnings."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "2. Provider Account",
+    "content": "A Provider account is created by selecting the Provider account type during registration and completing the registration workflow.\nProviders can log in using their registered account credentials.\nProviders can view and update Provider profile information, manage the profile image where available, change the account password, and log out of the application."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "3. Managing Services",
+    "content": "Open My Services to view services offered by you.\nA Provider can add a new service.\nWhen adding a service, enter the service title and description, set the service price, and select the appropriate service category.\nProviders can update service information when required and manage the availability or active status of services where the option is provided."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "4. Booking Requests",
+    "content": "Open Booking Requests to view incoming service booking requests.\nReview the booking and customer information.\nView the requested service and appointment information.\nProcess the booking request according to the available booking workflow.\nKeep the booking status updated through the available options."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "5. Booking History",
+    "content": "Open Booking History to view previous bookings.\nReview completed bookings.\nReview cancelled bookings.\nView relevant service and booking information."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "6. Customer Reviews",
+    "content": "Providers can view customer reviews associated with their services.\nProviders can view ratings received for their services.\nReviews and ratings provide feedback about the service experience."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "7. Earnings",
+    "content": "Open the Earnings section to view available earning information.\nReview earnings associated with completed or applicable bookings.\nUse the information displayed by the application as the current earning record."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "8. Provider Chatbot Usage",
+    "content": "The Provider chatbot should use this document to explain Provider features and workflows.\nThe chatbot should provide simple instructions based on the documented workflows.\nThe chatbot should not expose User private information, administrator information, or internal system information.\nThe chatbot should not invent service prices, booking information, booking status, earnings, cancellation charges, payment rules, availability, or other business rules.\nFor information that depends on current application data, such as current booking requests, current booking status, current earnings, service information, or customer reviews, the chatbot should use live application data when that capability is implemented.\nIf information is not available in this document or available application data, the chatbot should clearly say that it cannot confirm the information rather than guessing."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "9. Provider Chat History",
+    "content": "When a logged-in Provider uses the chatbot, the application can associate the conversation with the Provider account using the authenticated Provider identity.\nThe chatbot stores the Provider's questions and the chatbot's answers as part of the chat session according to the application's chatbot data model.\nConversation records may contain the Provider identifier, questions, answers, and timestamps."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "11. Current Application Data",
+    "content": "The chatbot should distinguish between documented Provider workflows and live application data.\nExamples of live information include current booking requests, current booking status, current service information, current customer reviews, current ratings, current earnings, and other information that can change in the application.\nThe chatbot should not guess live values. When live application data is available to the chatbot, it should use that data as the current information."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "12. Provider Privacy and Access",
+    "content": "Provider-specific information should only be provided to the authenticated Provider associated with that information.\nThe chatbot should not expose another Provider's private information, earnings, booking requests, customer information, or other account-specific data.\nProvider chatbot access should be based on the authenticated Provider identity and role."
+  },
+  {
+    "document_type": "Provider",
+    "file_name": "Provider.docx",
+    "section": "13. Future Updates",
+    "content": "This Provider knowledge document should be updated whenever a Provider feature, workflow, policy, or business rule changes. Updated content should be processed into the chatbot knowledge base so that Provider chatbot responses remain consistent with the Smart Services application."
+  }
+]

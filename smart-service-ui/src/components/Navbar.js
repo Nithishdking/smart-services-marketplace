@@ -150,44 +150,43 @@ function Navbar() {
 
     return (
 
-        <nav className="navbar navbar-dark bg-dark px-4">
+        <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
 
-    {/* NAVBAR HEADER */}
+            {/* NAVBAR HEADER */}
 
-    <div className="container-fluid">
+            <div className="container-fluid">
 
-        <Link
-            className="navbar-brand"
-            to={
-                role === "Admin"
-                    ? "/admin-dashboard"
-                    : role === "Provider"
-                    ? "/provider-dashboard"
-                    : "/home"
-            }
-        >
-            Smart Services
-        </Link>
+                <Link
+                    className="navbar-brand"
+                    to={
+                        role === "Admin"
+                            ? "/admin-dashboard"
+                            : role === "Provider"
+                            ? "/provider-dashboard"
+                            : "/home"
+                    }
+                >
+                    Smart Services
+                </Link>
 
-        {/* MOBILE MENU BUTTON */}
+                {/* MOBILE MENU BUTTON */}
 
-        <button
-            className="navbar-toggler"
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation"
-        >
-            <span className="navbar-toggler-icon"></span>
-        </button>
+                <button
+                    className="navbar-toggler d-lg-none"
+                    type="button"
+                    onClick={() => setMobileOpen(!mobileOpen)}
+                    aria-label="Toggle navigation"
+                >
+                    <span className="navbar-toggler-icon"></span>
+                </button>
 
+                {/* NAVIGATION + RIGHT SIDE */}
 
-        {/* NAVIGATION + RIGHT SIDE */}
-
-        <div
-            className={`navbar-collapse ${
-                mobileOpen ? "show" : "collapse"
-            }`}
-        >
+                <div
+                    className={`collapse navbar-collapse ${
+                        mobileOpen ? "show" : ""
+                    }`}
+                >
                 <div className="navbar-nav me-auto">
 
                     {/* USER NAVIGATION */}

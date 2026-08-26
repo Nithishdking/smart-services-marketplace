@@ -1,16 +1,38 @@
-using SmartService.Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using OpenAI.Chat;
+using Pgvector.EntityFrameworkCore;
+using SmartService.Application.AI;
+using SmartService.Application.Interfaces;
+using SmartService.Infrastructure.AI;
+using SmartService.Infrastructure.Data;
 
 
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddScoped<IAIService, LocalAIService>();
+
 // Add services to the container.
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<ChatbotDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("ChatbotConnection"),
+        npgsqlOptions =>
+        {
+            npgsqlOptions.UseVector();
+        }));
+builder.Services.AddHttpClient<IEmbeddingService, PythonEmbeddingService>(
+    client =>
+    {
+        client.BaseAddress =
+            new Uri("http://127.0.0.1:5001/");
+    });
+builder.Services.AddScoped<ISemanticSearchService, SemanticSearchService>();
+builder.Services.AddScoped<IChatbotService, ChatbotService>();
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

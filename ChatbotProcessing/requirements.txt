@@ -1,0 +1,4 @@
+python-docx
+sentence-transformers
+psycopg2-binary
+flask

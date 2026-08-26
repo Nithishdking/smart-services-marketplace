@@ -9,6 +9,10 @@ function Services() {
     const [selectedPrice, setSelectedPrice] = useState("");
     const [sortType, setSortType] = useState("");
 
+    const [aiMessage, setAiMessage] = useState("");
+    const [aiLoading, setAiLoading] = useState(false);
+    const [aiRecommendations, setAiRecommendations] = useState([]);
+    const [aiCategory, setAiCategory] = useState("");
 
     const navigate = useNavigate();
 
@@ -100,75 +104,121 @@ function Services() {
             console.log(error);
 
         }
-      };
+    };
 
-        const filterPrice = async (value) => {
-          try{
-            const token = localStorage.getItem("token");
+    const filterPrice = async (value) => {
+        try{
+        const token = localStorage.getItem("token");
 
-            if(value === ""){
-              getServices();
-              return;
-            }
+        if(value === ""){
+            getServices();
+            return;
+        }
 
-            let min = 0;
-            let max = 5000;
+        let min = 0;
+        let max = 5000;
 
-            if(value === "0-500"){
-              min = 0;
-              max = 500;
-            }
+        if(value === "0-500"){
+            min = 0;
+            max = 500;
+        }
 
-            if(value === "500-1000"){
-              min = 501;
-              max = 1000;
-            }
+        if(value === "500-1000"){
+            min = 501;
+            max = 1000;
+        }
 
-            if(value === "1000+"){
-              min = 1000;
-              max = 5000;
-            }
+        if(value === "1000+"){
+            min = 1000;
+            max = 5000;
+        }
 
-            const response = await axios.get(
-            `http://localhost:5247/api/Service/price-filter?minPrice=${min}&maxPrice=${max}`,
-            {
+        const response = await axios.get(
+        `http://localhost:5247/api/Service/price-filter?minPrice=${min}&maxPrice=${max}`,
+        {
+        headers:{
+            Authorization: `Bearer ${token}`
+        }
+        }
+        );
+        setServices(response.data);
+        }
+        catch(error){
+        console.log(error);
+        }
+    };
+
+    const sortServices =  async (type) =>{
+        try{
+        const token = localStorage.getItem("token");
+
+        if (type === ""){
+            getServices();
+            return;
+        }
+
+        const response = await axios.get(
+        `http://localhost:5247/api/Service/sort?type=${type}`,
+        {
             headers:{
-              Authorization: `Bearer ${token}`
+            Authorization: `Bearer ${token}`
             }
-            }
-            );
-            setServices(response.data);
-          }
-          catch(error){
-            console.log(error);
-          }
-        };
+        }
+        );
+        setServices(response.data);
+        }
+        catch(error){
+        console.log(error);
+        }
+    };
 
-        const sortServices =  async (type) =>{
-          try{
+    const getAIRecommendations = async () => {
+
+        if (!aiMessage.trim()) {
+            alert("Please describe what service you need.");
+            return;
+        }
+
+        try {
+
+            setAiLoading(true);
+            setAiRecommendations([]);
+            setAiCategory("");
+
             const token = localStorage.getItem("token");
 
-            if (type === ""){
-              getServices();
-              return;
-            }
-
-            const response = await axios.get(
-            `http://localhost:5247/api/Service/sort?type=${type}`,
-            {
-              headers:{
-                Authorization: `Bearer ${token}`
-              }
-            }
+            const response = await axios.post(
+                "http://localhost:5247/api/AI/recommend",
+                {
+                    message: aiMessage
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
             );
-            setServices(response.data);
-          }
-          catch(error){
-            console.log(error);
-          }
-        };
 
-    
+            setAiCategory(response.data.category || "");
+            setAiRecommendations(response.data.services || []);
+
+        }
+        catch (error) {
+
+            console.log(error);
+
+            alert(
+                error.response?.data ||
+                "Unable to get AI recommendations."
+            );
+
+        }
+        finally {
+
+            setAiLoading(false);
+
+        }
+    };
 
     
 
@@ -359,6 +409,216 @@ function Services() {
                 </div>
 
             </div>
+
+            {/* AI SERVICE ASSISTANT */}
+
+            <div className="card border-0 shadow-sm mb-4">
+
+                <div className="card-body p-4">
+
+                    <div className="d-flex align-items-center mb-3">
+
+                        <div
+                            className="d-flex align-items-center justify-content-center me-3"
+                            style={{
+                                width: "45px",
+                                height: "45px",
+                                borderRadius: "50%",
+                                backgroundColor: "#e7f1ff",
+                                fontSize: "22px"
+                            }}
+                        >
+                            🤖
+                        </div>
+
+                        <div>
+
+                            <h5 className="fw-bold mb-1">
+                                AI Service Assistant
+                            </h5>
+
+                            <p className="text-muted mb-0">
+                                Not sure which service you need?
+                                Describe your problem and we'll recommend services.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div className="row g-3 align-items-end">
+
+                        <div className="col-md-9">
+
+                            <label className="form-label fw-semibold">
+                                Describe your problem
+                            </label>
+
+                            <textarea
+                                className="form-control"
+                                rows="2"
+                                placeholder="Example: My AC is running but the room is not cooling..."
+                                value={aiMessage}
+                                onChange={(e) =>
+                                    setAiMessage(e.target.value)
+                                }
+                            />
+
+                        </div>
+
+
+                        <div className="col-md-3">
+
+                            <button
+                                className="btn btn-primary w-100"
+                                onClick={getAIRecommendations}
+                                disabled={aiLoading}
+                            >
+
+                                {aiLoading
+                                    ? "Finding Services..."
+                                    : "✨ Find My Service"
+                                }
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            {/* AI RECOMMENDATIONS */}
+
+            {aiRecommendations.length > 0 && (
+
+                <div className="mb-4">
+
+                    <div className="d-flex justify-content-between align-items-center mb-3">
+
+                        <div>
+
+                            <h4 className="fw-bold mb-1">
+                                ✨ Recommended Services
+                            </h4>
+
+                            {aiCategory && (
+                                <p className="text-muted mb-0">
+                                    Based on your requirement:{" "}
+                                    <strong>{aiCategory}</strong>
+                                </p>
+                            )}
+
+                        </div>
+
+                    </div>
+
+
+                    <div className="row">
+
+                        {aiRecommendations.map((s) => (
+
+                            <div
+                                className="col-lg-4 col-md-6 mb-3"
+                                key={s.id}
+                            >
+
+                                <div
+                                    className="card border-0 shadow-sm h-100"
+                                    style={{
+                                        borderRadius: "15px",
+                                        borderTop: "4px solid #0d6efd"
+                                    }}
+                                >
+
+                                    <div className="card-body d-flex flex-column">
+
+                                        <span
+                                            className="badge bg-primary mb-3"
+                                            style={{
+                                                width: "fit-content"
+                                            }}
+                                        >
+                                            {aiCategory}
+                                        </span>
+
+
+                                        <h5 className="fw-bold">
+                                            {s.title}
+                                        </h5>
+
+
+                                        <div className="mb-2">
+
+                                            <span className="text-warning fw-bold">
+
+                                                ⭐{" "}
+                                                {Number(
+                                                    s.averageRating || 0
+                                                ).toFixed(1)}
+
+                                            </span>
+
+                                            <span className="text-muted ms-2">
+
+                                                ({s.reviewCount || 0} Reviews)
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <p
+                                            className="text-muted"
+                                            style={{
+                                                minHeight: "55px"
+                                            }}
+                                        >
+                                            {s.description}
+                                        </p>
+
+
+                                        <div className="mt-auto">
+
+                                            <div className="d-flex justify-content-between align-items-center mb-3">
+
+                                                <h5 className="text-success mb-0">
+                                                    ₹{s.price}
+                                                </h5>
+
+                                                <small className="text-muted">
+                                                    {s.bookingCount || 0} bookings
+                                                </small>
+
+                                            </div>
+
+
+                                            <button
+                                                className="btn btn-dark w-100"
+                                                onClick={() =>
+                                                    navigate(`/service/${s.id}`)
+                                                }
+                                            >
+                                                View Details
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        ))}
+
+                    </div>
+
+                </div>
+
+            )}
 
             {/* RESULT COUNT */}
 
